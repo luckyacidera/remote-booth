@@ -1,0 +1,52 @@
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pfx
+*.pem
+*.key
+*.jks
+*.keystore
+appsettings.Local.json
+appsettings.*.Local.json
+
+# .NET
+**/bin/
+**/obj/
+TestResults/
+*.trx
+coverage/
+coverage.*
+
+# Node and Expo
+**/node_modules/
+mobile/.expo/
+mobile/.expo-shared/
+mobile/dist/
+mobile/web-build/
+mobile/.metro-health-check*
+mobile/npm-debug.log*
+mobile/yarn-debug.log*
+mobile/yarn-error.log*
+mobile/*.tsbuildinfo
+
+# Expo generated native projects for the managed workflow
+mobile/android/
+mobile/ios/
+
+# Local tooling output
+.cache/
+artifacts/
+*.log
+
