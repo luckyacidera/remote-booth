@@ -1,3 +1,4 @@
+import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
@@ -24,21 +25,17 @@ export function JoinBoothScreen() {
     <Screen scroll>
       <ScreenHeader onBack={() => router.back()} title="Join Booth" />
       <View style={styles.content}>
-        <View style={styles.headingGroup}>
-          <Text accessibilityRole="header" style={styles.title}>Join your friends.</Text>
-          <Text style={styles.subtitle}>Enter the code they shared with you.</Text>
+        <View style={styles.intro}>
+          <Image
+            accessibilityLabel="Three friends welcoming you to their booth"
+            contentFit="contain"
+            source={require('../../../../assets/remote-booth/join-friends.png')}
+            style={styles.illustration}
+          />
+          <Text accessibilityRole="header" style={styles.title}>Join your friends</Text>
+          <Text style={styles.subtitle}>Enter the 6-character booth code.</Text>
         </View>
 
-        <Input
-          autoCapitalize="words"
-          autoComplete="name"
-          error={displayNameError}
-          label="Display name"
-          onChangeText={setDisplayName}
-          placeholder="Your name"
-          returnKeyType="next"
-          value={displayName}
-        />
         <Input
           autoCapitalize="characters"
           autoCorrect={false}
@@ -52,9 +49,19 @@ export function JoinBoothScreen() {
           style={styles.codeInput}
           value={code}
         />
+        <Input
+          autoCapitalize="words"
+          autoComplete="name"
+          error={displayNameError}
+          label="Display Name"
+          onChangeText={setDisplayName}
+          placeholder="Your name"
+          returnKeyType="done"
+          value={displayName}
+        />
 
         <PrimaryButton label="Join Booth" onPress={join} />
-        <Text style={styles.fixtureNote}>This opens a local waiting-room fixture. No network request is made.</Text>
+        <Text style={styles.helper}>Ask your friend for the code to join their booth.</Text>
       </View>
     </Screen>
   );
@@ -62,28 +69,32 @@ export function JoinBoothScreen() {
 
 const styles = StyleSheet.create({
   content: {
-    gap: spacing[5],
+    gap: spacing[4],
     paddingBottom: spacing[6],
   },
-  headingGroup: {
+  intro: {
+    alignItems: 'center',
     gap: spacing[2],
-    paddingBottom: spacing[2],
-    paddingTop: spacing[3],
+    paddingBottom: spacing[1],
+  },
+  illustration: {
+    height: 166,
+    width: '100%',
   },
   title: {
-    ...typography.title,
+    ...typography.sectionTitle,
     color: colors.textPrimary,
   },
   subtitle: {
-    ...typography.body,
+    ...typography.secondaryBody,
     color: colors.textSecondary,
   },
   codeInput: {
-    ...typography.sectionTitle,
-    letterSpacing: 3,
+    ...typography.code,
+    letterSpacing: 4,
     textAlign: 'center',
   },
-  fixtureNote: {
+  helper: {
     ...typography.caption,
     color: colors.textTertiary,
     textAlign: 'center',

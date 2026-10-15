@@ -1,4 +1,4 @@
-import { WifiHigh, WifiSlash } from 'phosphor-react-native';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { colors, radii, spacing, typography } from '@/theme';
@@ -16,7 +16,7 @@ export function ConnectionStatus({ status }: ConnectionStatusProps) {
 
   return (
     <View accessibilityLiveRegion="polite" style={[styles.container, { backgroundColor: background }]}>
-      {connected ? <WifiHigh color={foreground} size={17} weight="bold" /> : <WifiSlash color={foreground} size={17} weight="bold" />}
+      <MaterialCommunityIcons color={foreground} name={connected ? 'wifi' : 'wifi-off'} size={17} />
       <Text style={[styles.label, { color: foreground }]}>{label}</Text>
     </View>
   );
@@ -36,4 +36,3 @@ const styles = StyleSheet.create({
     ...typography.caption,
   },
 });
-

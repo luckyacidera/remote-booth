@@ -85,6 +85,7 @@ Gate:
 Deliverables:
 
 - Implement value objects, entities, status transitions, and domain rules
+- Implement ordered capture-shot rules: two rounds for two participants and one round for three or four participants
 - Add EF Core mappings, PostgreSQL constraints, migrations, and repositories
 - Add participant sessions, keyed token hashing, outbox, idempotency, and aggregate revisions
 - Add centralized Problem Details, request correlation, and structured logging
@@ -92,6 +93,7 @@ Deliverables:
 Gate:
 
 - Domain tests cover state transitions and authorization-relevant invariants
+- Domain tests cover frozen shot count and one photo slot per participant per shot
 - Integration tests exercise unique code collision, capacity, expiry, and concurrency
 - Migrations apply to a clean database and upgrade the prior development schema
 - Domain project has no infrastructure references

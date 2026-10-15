@@ -298,8 +298,12 @@ Initial form:
 
 - Booth name
 - Display name
-- Optional theme selector: Classic, B&W, Vintage, Film
+- Maximum participants selector: 2, 3, or 4
+- Optional photo treatment selector: Classic, B&W, Vintage, Film
+- Frame selector: Classic, Spotify, Instagram, Scrapbook, or Midnight
 - Create Booth primary button
+
+The selector explains the fixed plan in one line: two-person booths take two photo rounds; three- and four-person booths take one. Capacity cannot be set below two or above four.
 
 Successful creation replaces the form action area with a BoothCodeCard, Copy, Share, and Enter Lobby. The transition is a simple fade and vertical reposition. Pending prevents duplicate submission. Failure preserves all entered values.
 
@@ -353,6 +357,9 @@ The ring may use one scale pulse per displayed value. It does not spin, loop, or
 - Booth name and participant context remain compact
 - Retake secondary and Use Photo primary at bottom
 - Use Photo freezes the accepted local file and moves into upload states
+- Retake returns to the camera for the current capture round and preserves participant count, frame style, and round progress
+
+For a two-person booth, accepting round one moves both participants into the second camera/countdown round. Round two then continues to upload and waiting. Three- and four-person booths continue after round one.
 
 Upload state keeps the photo visible, replaces actions with semantic progress, and exposes Cancel or Retry when valid. Percentage appears only when byte progress is measurable. Otherwise use `Preparing photo` or `Verifying upload`.
 
@@ -374,6 +381,8 @@ Upload state keeps the photo visible, replaces actions with semantic progress, a
 - Success confirmation for save is accessible and does not rely only on a transient icon
 
 One-to-four-person templates preserve consistent outer margins and brand metadata. Do not assemble the production collage from separate remote images in the mobile view.
+
+Frame style is independent from photo treatment. Strip and grid previews support Classic, Spotify, Instagram, Scrapbook, and Midnight treatments. Brand-inspired options use color and composition only; they do not reproduce third-party logos. A two-person result uses four slots from two capture rounds. V1 creation does not allow a one-person booth, although historic one-person gallery fixtures may remain renderable.
 
 ### Gallery
 

@@ -1,38 +1,41 @@
 {
   "expo": {
-    "name": "mobile",
-    "slug": "mobile",
+    "name": "RemoteBooth",
+    "slug": "remotebooth",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
-    "scheme": "mobile",
-    "userInterfaceStyle": "automatic",
+    "icon": "./assets/remote-booth/app-icon.png",
+    "scheme": "remotebooth",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#FCF9F7",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/remote-booth/app-icon.png",
+      "supportsTablet": true,
+      "bundleIdentifier": "com.remotebooth.app"
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "backgroundColor": "#FCF9F7",
+        "foregroundImage": "./assets/remote-booth/app-icon.png"
       },
+      "package": "com.remotebooth.app",
       "predictiveBackGestureEnabled": false
     },
     "web": {
       "output": "static",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/remote-booth/app-icon.png"
     },
     "plugins": [
       "expo-router",
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "backgroundColor": "#FCF9F7",
+          "image": "./assets/remote-booth/app-icon.png",
+          "imageWidth": 112
         }
-      ]
+      ],
+      "expo-font"
     ],
     "experiments": {
       "typedRoutes": true,

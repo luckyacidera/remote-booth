@@ -47,6 +47,8 @@ mobile/ios/
 
 # Local tooling output
 .cache/
+.playwright-cli/
 artifacts/
+output/playwright/
+qa-*.png
 *.log
-

@@ -19,5 +19,5 @@ export const layout = {
   minimumTouchTarget: 44,
   buttonHeight: 52,
   inputHeight: 52,
+  compactHeaderHeight: 48,
 } as const;
-

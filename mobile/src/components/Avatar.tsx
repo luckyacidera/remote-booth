@@ -2,7 +2,9 @@ import { Image } from 'expo-image';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { avatarColors, colors, radii, typography } from '@/theme';
-import type { AvatarTone, ParticipantStatus } from '@/types/booth';
+import type { AvatarTone, ParticipantStatus, PortraitIndex } from '@/types/booth';
+
+import { FixturePortrait } from './FixturePortrait';
 
 interface AvatarProps {
   name: string;
@@ -10,9 +12,10 @@ interface AvatarProps {
   size?: 32 | 40 | 52 | 72;
   source?: React.ComponentProps<typeof Image>['source'];
   status?: ParticipantStatus;
+  portraitIndex?: PortraitIndex;
 }
 
-export function Avatar({ name, tone, size = 52, source, status }: AvatarProps) {
+export function Avatar({ name, tone, size = 52, source, status, portraitIndex }: AvatarProps) {
   const initials = name
     .split(/\s+/)
     .slice(0, 2)
@@ -33,6 +36,12 @@ export function Avatar({ name, tone, size = 52, source, status }: AvatarProps) {
       ]}>
       {source ? (
         <Image contentFit="cover" source={source} style={[styles.image, { height: size - 4, width: size - 4 }]} />
+      ) : portraitIndex !== undefined ? (
+        <FixturePortrait
+          accessibilityLabel={`${name} fixture portrait`}
+          index={portraitIndex}
+          style={{ borderRadius: radii.round, height: size - 4, width: size - 4 }}
+        />
       ) : (
         <View
           style={[
@@ -79,4 +88,3 @@ const styles = StyleSheet.create({
     ...typography.bodyStrong,
   },
 });
-

@@ -4,6 +4,8 @@ export * from './BrandMark';
 export * from './Button';
 export * from './ConnectionStatus';
 export * from './EmptyState';
+export * from './FixturePortrait';
+export * from './FrameThemeOption';
 export * from './IconButton';
 export * from './Input';
 export * from './ParticipantRow';

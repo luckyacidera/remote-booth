@@ -1,9 +1,9 @@
-import { CheckCircle, Clock, CloudSlash, WifiHigh } from 'phosphor-react-native';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { colors, radii, spacing, typography } from '@/theme';
 
-export type StatusBadgeVariant = 'neutral' | 'ready' | 'waiting' | 'reconnecting' | 'offline';
+export type StatusBadgeVariant = 'neutral' | 'ready' | 'waiting' | 'reconnecting' | 'offline' | 'uploaded' | 'uploading' | 'failed';
 
 interface StatusBadgeProps {
   label: string;
@@ -16,19 +16,25 @@ const variantStyles = {
   waiting: { background: colors.warningSoft, foreground: colors.warning },
   reconnecting: { background: colors.warningSoft, foreground: colors.warning },
   offline: { background: colors.errorSoft, foreground: colors.error },
+  uploaded: { background: colors.successSoft, foreground: colors.success },
+  uploading: { background: colors.accentSoft, foreground: colors.accent },
+  failed: { background: colors.errorSoft, foreground: colors.error },
 } as const;
 
 function StatusIcon({ variant, color }: { variant: StatusBadgeVariant; color: string }) {
   switch (variant) {
     case 'ready':
-      return <CheckCircle color={color} size={14} weight="fill" />;
+    case 'uploaded':
+      return <MaterialCommunityIcons color={color} name="check-circle" size={14} />;
     case 'waiting':
     case 'reconnecting':
-      return <Clock color={color} size={14} weight="bold" />;
+    case 'uploading':
+      return <MaterialCommunityIcons color={color} name="clock-outline" size={14} />;
     case 'offline':
-      return <CloudSlash color={color} size={14} weight="bold" />;
+    case 'failed':
+      return <MaterialCommunityIcons color={color} name="cloud-off-outline" size={14} />;
     default:
-      return <WifiHigh color={color} size={14} weight="bold" />;
+      return <MaterialCommunityIcons color={color} name="wifi" size={14} />;
   }
 }
 
@@ -60,4 +66,3 @@ const styles = StyleSheet.create({
     ...typography.caption,
   },
 });
-

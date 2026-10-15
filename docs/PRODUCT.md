@@ -16,7 +16,7 @@ The supplied mockup is the primary visual reference. Text and labels embedded in
 4. Persistent truth. REST and PostgreSQL hold authoritative state. SignalR only accelerates delivery of changes.
 5. Clear waiting. Every network, readiness, upload, and collage state explains what is happening and what the user can do.
 6. Honest synchronization. The app reports perceptual synchronization and records timing error. It does not promise frame-perfect capture.
-7. Small and social. V1 favors a polished one-to-four-person booth over an unbounded room.
+7. Small and social. V1 favors a polished two-to-four-person booth over an unbounded room.
 
 ## Users and jobs
 
@@ -39,13 +39,14 @@ The returning user wants to find completed booths stored on their device and sav
 - iOS-first Expo application with Android compatibility
 - Guest booth creation and joining
 - Six-character human-friendly booth codes
-- One to four active participants per booth
+- Two to four active participants per booth
+- A fixed capture plan: two rounds for a two-person booth, one round for a three- or four-person booth
 - Real-time lobby membership, readiness, and connection status
 - Local front and rear camera preview and capture
 - Server-scheduled countdown with clock-offset estimation
 - Photo review, retake, accept, upload progress, retry, and cancellation
 - Direct signed upload to S3-compatible object storage
-- Asynchronous collage generation for one, two, three, and four photos
+- Asynchronous collage generation for the supported two-to-four-participant capture plans
 - Save and native share actions
 - Device-local gallery index backed by server collage URLs
 - Reconnection, expired-booth, and visible failure states
@@ -59,7 +60,7 @@ The returning user wants to find completed booths stored on their device and sav
 - Public booth discovery
 - More than four active participants
 - Automatic host transfer
-- Video, GIF, burst, or multi-shot sessions
+- Video, GIF, burst, or user-configurable multi-shot sessions beyond the fixed V1 capture plan
 - Collaborative collage editing
 - End-to-end encrypted media
 - Guaranteed millisecond-accurate capture
@@ -71,7 +72,7 @@ Authentication can be added later by linking an authenticated user to a particip
 ### Create a booth
 
 1. The user opens RemoteBooth and chooses Create Booth.
-2. The user supplies a booth name, display name, and optional theme.
+2. The user supplies a booth name, display name, maximum participant count, optional photo treatment, and frame style.
 3. The mobile app submits the request and shows an in-place pending state.
 4. Only after the server commits the booth does the app show the generated code.
 5. The host can copy the code, open the native share sheet, or enter the lobby.
@@ -92,10 +93,11 @@ Authentication can be added later by linking an authenticated user to a particip
 2. Camera readiness is separate from lobby presence. A participant becomes ready only after the camera is initialized and they press Ready.
 3. Start Photo is enabled for the host when the booth is open, no capture is active, at least one participant is present, and every active participant is ready.
 4. The host starts the sequence with an idempotent request.
-5. The server freezes the expected participant set, creates a capture session and photo placeholders, and schedules the capture several seconds in the future.
+5. The server freezes the expected participant set, creates the capture session and its one- or two-round shot plan, creates photo placeholders, and schedules the first capture several seconds in the future.
 6. SignalR broadcasts the same absolute UTC capture timestamp to every participant.
 7. Each client renders the countdown from its synchronized server-time estimate and captures locally at the scheduled instant.
 8. The device records its actual local capture timestamp and estimated synchronization error.
+9. A two-person booth returns to the camera for its second scheduled round after both participants accept the first photo. Three- and four-person booths continue after one round.
 
 ### Review and upload
 
@@ -130,7 +132,8 @@ Authentication can be added later by linking an authenticated user to a particip
 
 ### Capacity and membership
 
-- V1 allows one to four active participants
+- V1 requires at least two and allows at most four active participants
+- The host chooses a maximum participant count of two, three, or four during booth creation
 - Display names are trimmed, 1-40 user-perceived characters, and need not be unique
 - A participant identity belongs to one booth and one stored device credential
 - Refresh or reconnect resumes the existing participant when the credential is valid
@@ -156,7 +159,9 @@ Authentication can be added later by linking an authenticated user to a particip
 
 - Only the host participant may schedule a capture
 - Only one active capture session exists per booth
-- Scheduling freezes the expected participant IDs and requested capture timestamp
+- Scheduling freezes the expected participant IDs and capture plan
+- Two-person booths contain two ordered capture shots; three- and four-person booths contain one
+- Every capture shot has its own requested timestamp and can be armed only once per participant
 - A late joiner may observe that a capture is in progress but is not added to the current expected set
 - Duplicate start requests with the same idempotency key return the existing capture
 - Replayed or duplicate events cannot trigger a second local capture for the same capture ID
@@ -165,12 +170,12 @@ Authentication can be added later by linking an authenticated user to a particip
 
 ### Photo and collage
 
-- Each expected participant owns one active photo slot per capture session
+- Each expected participant owns one active photo slot per capture shot
 - A replacement upload supersedes the prior object only through a server-authorized flow
 - The API verifies booth membership, participant ownership, capture status, content type, size, and object existence before completion
 - Source photos remain private and are accessed through short-lived signed URLs or the backend worker identity
 - Collage generation is idempotent per capture session
-- The final collage uses a deterministic template selection from booth theme and participant count
+- The final collage uses a deterministic template selection from frame style, participant count, and capture-shot count
 
 ## Lifecycle states
 
@@ -215,7 +220,7 @@ The first field-test milestone is complete when two physical phones on independe
 5. Only Phone A, as host, can start the photo.
 6. Both phones receive one capture session with the same scheduled timestamp.
 7. Both countdowns are derived from synchronized server time.
-8. Both devices capture locally, once, and record requested and actual timestamps.
+8. Both devices capture locally for two ordered rounds and record requested and actual timestamps for each round.
 9. Backgrounding, temporary disconnection, duplicate events, and a late event produce visible, recoverable states instead of silent failure.
 
 Photo upload, collage generation, and gallery are the next milestone and do not block this first field test.

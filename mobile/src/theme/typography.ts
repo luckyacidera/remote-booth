@@ -16,20 +16,20 @@ type TypographyTokens = Record<
 
 export const typography: TypographyTokens = {
   display: {
-    fontSize: 34,
-    lineHeight: 40,
+    fontSize: 29,
+    lineHeight: 35,
     fontWeight: '800',
-    letterSpacing: -0.8,
+    letterSpacing: -0.65,
   },
   title: {
-    fontSize: 28,
-    lineHeight: 34,
+    fontSize: 24,
+    lineHeight: 30,
     fontWeight: '700',
-    letterSpacing: -0.4,
+    letterSpacing: -0.3,
   },
   sectionTitle: {
-    fontSize: 20,
-    lineHeight: 26,
+    fontSize: 18,
+    lineHeight: 24,
     fontWeight: '700',
     letterSpacing: -0.2,
   },
@@ -66,11 +66,10 @@ export const typography: TypographyTokens = {
     fontVariant: ['tabular-nums'],
   },
   countdown: {
-    fontSize: 108,
-    lineHeight: 116,
+    fontSize: 112,
+    lineHeight: 120,
     fontWeight: '800',
     letterSpacing: -3,
     fontVariant: ['tabular-nums'],
   },
 };
-

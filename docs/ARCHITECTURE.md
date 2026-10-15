@@ -181,6 +181,7 @@ Booth
   Code: BoothCode
   Name: BoothName
   Theme: BoothTheme
+  FrameTheme: FrameThemeKey
   HostParticipantId: ParticipantId
   Status: BoothStatus
   MaxParticipants: int
@@ -233,7 +234,7 @@ CaptureSession
   Id: CaptureSessionId
   BoothId: BoothId
   Status: CaptureStatus
-  ScheduledCaptureAt: Instant
+  ExpectedShotCount: int
   SchedulingUncertaintyMs: int?
   CreatedAt: Instant
   GenerationAttemptCount: int
@@ -241,7 +242,22 @@ CaptureSession
   Revision: long
 ```
 
-The server's scheduled time is authoritative. `SchedulingUncertaintyMs` can record server-side dispatch conditions but is not a synchronization guarantee.
+The capture session owns the fixed shot plan. Two-person booths have two ordered shots; three- and four-person booths have one. `SchedulingUncertaintyMs` can record server-side dispatch conditions but is not a synchronization guarantee.
+
+### CaptureShot
+
+```text
+CaptureShot
+  Id: CaptureShotId
+  CaptureSessionId: CaptureSessionId
+  SequenceNumber: int
+  Status: CaptureShotStatus
+  ScheduledCaptureAt: Instant?
+  CreatedAt: Instant
+  Revision: long
+```
+
+Each shot receives its own authoritative scheduled timestamp. The next shot is scheduled only after the prior round reaches the accepted-photo state for the frozen participant set. This avoids treating two-person mode as a latency-sensitive local burst and keeps retakes scoped to one participant and one round.
 
 ### Photo
 
@@ -249,6 +265,7 @@ The server's scheduled time is authoritative. `SchedulingUncertaintyMs` can reco
 Photo
   Id: PhotoId
   CaptureSessionId: CaptureSessionId
+  CaptureShotId: CaptureShotId
   ParticipantId: ParticipantId
   StorageKey: StorageKey?
   RequestedCaptureAt: Instant
@@ -263,7 +280,7 @@ Photo
   Version: int
 ```
 
-A placeholder Photo is created for every expected participant in the same transaction as capture scheduling. This freezes the expected set without adding a separate capture-participant entity and makes upload ownership explicit. `ActualCaptureAt` and synchronization error are client telemetry. They are validated for plausible bounds but never grant authority.
+A placeholder Photo is created for every expected participant and capture shot when the capture plan is created. This freezes the expected set and shot count without making the mobile client authoritative. `ActualCaptureAt` and synchronization error are client telemetry. They are validated for plausible bounds but never grant authority.
 
 Persisted photo states are `AwaitingUpload`, `UploadAuthorized`, `Uploaded`, `Verified`, `Failed`, and `Superseded`. Preparing, byte transfer, cancellation, and retry progress are local task states until the API observes a durable transition.
 
@@ -296,7 +313,7 @@ These are infrastructure records, not domain entities.
 
 - Unique index on normalized `Booth.Code`
 - Unique index on `ParticipantSession.TokenHash`
-- Unique index on `(CaptureSessionId, ParticipantId, Version)` for photo versions
+- Unique index on `(CaptureShotId, ParticipantId, Version)` for photo versions
 - Partial unique index allowing one non-terminal capture per booth
 - Unique index on `Collage.CaptureSessionId`
 - Optimistic concurrency on aggregate revisions
@@ -340,7 +357,9 @@ The timestamp is taken as late as practical when writing the response.
 {
   "name": "Besties Night",
   "displayName": "Lucky",
-  "theme": "Classic"
+  "theme": "Classic",
+  "frameTheme": "Instagram",
+  "maxParticipants": 2
 }
 ```
 
@@ -353,6 +372,8 @@ Returns `201 Created` only after commit:
     "code": "7K2M9Q",
     "name": "Besties Night",
     "theme": "Classic",
+    "frameTheme": "Instagram",
+    "maxParticipants": 2,
     "status": "Open",
     "expiresAt": "2026-08-18T15:20:31Z",
     "revision": 1
@@ -416,6 +437,9 @@ Returns `201 Created` or the prior result for the same key:
 {
   "captureId": "uuid",
   "status": "Scheduled",
+  "shotId": "uuid",
+  "shotNumber": 1,
+  "shotCount": 2,
   "captureAtUtc": "2026-08-17T15:22:04.000Z",
   "expectedParticipantIds": ["uuid", "uuid"],
   "boothRevision": 9
@@ -510,7 +534,7 @@ Every event has a globally unique ID and monotonic booth revision. Clients ignor
 | `ParticipantLeft` | participant ID, effective disconnect time |
 | `ParticipantReadyChanged` | participant ID, readiness |
 | `BoothStateChanged` | booth status, active capture ID if any |
-| `CaptureScheduled` | capture ID, capture timestamp, expected participant IDs |
+| `CaptureScheduled` | capture ID, shot ID, shot number, shot count, capture timestamp, expected participant IDs |
 | `PhotoUploadCompleted` | capture ID, participant ID, received count, expected count |
 | `CollageGenerationStarted` | capture ID |
 | `CollageReady` | capture ID, collage ID, result metadata without a long-lived public object URL |
@@ -587,7 +611,7 @@ Upload completion is idempotent. Provider checksums are used when available. The
 
 ## Collage generation
 
-`ICollageTemplate` defines supported participant count, output geometry, photo slots, crop behavior, and metadata regions. `ICollageRenderer` receives normalized source images plus a template and returns an encoded JPEG stream.
+`ICollageTemplate` defines supported participant count, capture-shot count, frame theme, output geometry, photo slots, crop behavior, and metadata regions. `ICollageRenderer` receives normalized source images plus a template and returns an encoded JPEG stream. A two-person result normally renders four slots, one accepted photo per person from each of two rounds.
 
 When all expected photos are verified:
 
@@ -676,6 +700,7 @@ Automated tests cannot validate camera timing. A repeatable two-phone protocol r
 | REST commands plus SignalR notifications | Clear idempotency and validation while retaining real-time UX |
 | Versioned snapshots and events | Reconnect and duplicate delivery become deterministic |
 | Photo placeholders created at schedule time | Freezes expected participants and ownership with one simple model |
+| Ordered capture shots inside a session | Supports the fixed two-person, two-round experience without modeling it as an unreliable local burst |
 | Monotonic clock anchored to sampled server UTC | Countdown survives wall-clock changes and is based on one scheduled instant |
 | Direct object upload | Large binaries bypass API and SignalR |
 | PostgreSQL outbox and job table initially | Durable behavior without adding a broker before the workload requires it |

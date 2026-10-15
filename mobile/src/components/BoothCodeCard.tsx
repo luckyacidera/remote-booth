@@ -1,11 +1,12 @@
 import * as Clipboard from 'expo-clipboard';
-import { Check, Copy, ShareNetwork } from 'phosphor-react-native';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { useState } from 'react';
 import { Share, StyleSheet, Text, View } from 'react-native';
 
 import { colors, radii, shadows, spacing, typography } from '@/theme';
 
-import { SecondaryButton } from './Button';
+import { IconButton } from './IconButton';
+import { PrimaryButton } from './Button';
 
 interface BoothCodeCardProps {
   code: string;
@@ -28,26 +29,25 @@ export function BoothCodeCard({ code, boothName }: BoothCodeCardProps) {
 
   return (
     <View accessibilityLabel={`Booth code ${code}`} style={styles.card}>
+      <Text accessibilityElementsHidden style={[styles.confetti, styles.confettiLeft]}>✦</Text>
+      <Text accessibilityElementsHidden style={[styles.confetti, styles.confettiRight]}>●</Text>
       <Text style={styles.eyebrow}>Your booth code</Text>
-      <Text selectable style={styles.code}>
-        {code}
-      </Text>
+      <View style={styles.codeRow}>
+        <Text selectable style={styles.code}>{code}</Text>
+        <IconButton
+          accessibilityLabel={copied ? 'Booth code copied' : 'Copy booth code'}
+          icon={<MaterialCommunityIcons color={copied ? colors.success : colors.textPrimary} name={copied ? 'check' : 'content-copy'} size={18} />}
+          onPress={copyCode}
+          variant="ghost"
+        />
+      </View>
       <Text style={styles.helper}>Share this code with your friends.</Text>
       <View style={styles.actions}>
-        <View style={styles.action}>
-          <SecondaryButton
-            icon={copied ? <Check color={colors.success} size={18} weight="bold" /> : <Copy color={colors.textPrimary} size={18} />}
-            label={copied ? 'Copied' : 'Copy'}
-            onPress={copyCode}
-          />
-        </View>
-        <View style={styles.action}>
-          <SecondaryButton
-            icon={<ShareNetwork color={colors.textPrimary} size={18} />}
-            label="Share"
-            onPress={shareCode}
-          />
-        </View>
+        <PrimaryButton
+          icon={<MaterialCommunityIcons color={colors.accentText} name="share-variant-outline" size={18} />}
+          label="Share"
+          onPress={shareCode}
+        />
       </View>
     </View>
   );
@@ -70,19 +70,32 @@ const styles = StyleSheet.create({
     ...typography.code,
     color: colors.textPrimary,
   },
+  codeRow: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: spacing[1],
+    marginLeft: 44,
+  },
   helper: {
     ...typography.secondaryBody,
     color: colors.textSecondary,
     textAlign: 'center',
   },
   actions: {
-    flexDirection: 'row',
-    gap: spacing[3],
     marginTop: spacing[3],
     width: '100%',
   },
-  action: {
-    flex: 1,
+  confetti: {
+    color: colors.accentPink,
+    fontSize: 16,
+    position: 'absolute',
+    top: spacing[4],
+  },
+  confettiLeft: {
+    left: spacing[5],
+  },
+  confettiRight: {
+    color: colors.accentBlue,
+    right: spacing[5],
   },
 });
-

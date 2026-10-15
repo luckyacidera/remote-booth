@@ -5,15 +5,15 @@ export const shadows: Record<'card' | 'floating', ViewStyle> = {
     ios: {
       shadowColor: '#2A1939',
       shadowOffset: { width: 0, height: 6 },
-      shadowOpacity: 0.08,
-      shadowRadius: 20,
+      shadowOpacity: 0.06,
+      shadowRadius: 14,
     },
     android: {
-      elevation: 2,
+      elevation: 1,
       shadowColor: '#2A1939',
     },
     default: {
-      boxShadow: '0 6px 20px rgba(42, 25, 57, 0.08)',
+      boxShadow: '0 5px 14px rgba(42, 25, 57, 0.06)',
     },
   }) as ViewStyle,
   floating: Platform.select({
@@ -32,4 +32,3 @@ export const shadows: Record<'card' | 'floating', ViewStyle> = {
     },
   }) as ViewStyle,
 };
-

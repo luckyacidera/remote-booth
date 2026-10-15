@@ -1,4 +1,5 @@
-import { Check, ImageSquare } from 'phosphor-react-native';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import { Image } from 'expo-image';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { colors, radii, spacing, themePreviewColors, typography } from '@/theme';
@@ -28,11 +29,15 @@ export function ThemeOption({ theme, selected, onPress }: ThemeOptionProps) {
       onPress={onPress}
       style={({ pressed }) => [styles.container, selected && styles.selected, pressed && styles.pressed]}>
       <View style={[styles.preview, { backgroundColor: preview.background }]}>
-        <ImageSquare color={preview.foreground} size={28} weight="duotone" />
-        <View style={[styles.accent, { backgroundColor: preview.accent }]} />
+        <Image
+          contentFit="cover"
+          source={require('../../assets/remote-booth/camera-preview.jpg')}
+          style={styles.previewImage}
+        />
+        <View style={[styles.previewTint, { backgroundColor: preview.background }]} />
         {selected ? (
           <View style={styles.check}>
-            <Check color={colors.accentText} size={12} weight="bold" />
+            <MaterialCommunityIcons color={colors.accentText} name="check" size={12} />
           </View>
         ) : null}
       </View>
@@ -46,9 +51,9 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     borderRadius: radii.control,
     borderWidth: 1,
-    gap: spacing[2],
-    padding: spacing[2],
-    width: 92,
+    gap: spacing[1],
+    padding: spacing[1],
+    width: 78,
   },
   selected: {
     backgroundColor: colors.accentSoft,
@@ -60,17 +65,16 @@ const styles = StyleSheet.create({
   preview: {
     alignItems: 'center',
     borderRadius: radii.small,
-    height: 58,
+    height: 60,
     justifyContent: 'center',
     overflow: 'hidden',
   },
-  accent: {
-    bottom: -10,
-    height: 28,
-    position: 'absolute',
-    right: -6,
-    transform: [{ rotate: '-18deg' }],
-    width: 34,
+  previewImage: {
+    ...StyleSheet.absoluteFill,
+  },
+  previewTint: {
+    ...StyleSheet.absoluteFill,
+    opacity: 0.2,
   },
   check: {
     alignItems: 'center',
@@ -92,4 +96,3 @@ const styles = StyleSheet.create({
     color: colors.accent,
   },
 });
-

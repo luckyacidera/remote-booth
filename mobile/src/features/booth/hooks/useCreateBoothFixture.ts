@@ -1,11 +1,13 @@
 import { useState } from 'react';
 
-import type { ThemeId } from '@/types/booth';
+import type { BoothParticipantCount, FrameThemeId, ThemeId } from '@/types/booth';
 
 interface CreateBoothFields {
   displayName: string;
   boothName: string;
   themeId: ThemeId;
+  frameThemeId: FrameThemeId;
+  maxParticipants: BoothParticipantCount;
 }
 
 interface CreateBoothErrors {
@@ -37,4 +39,3 @@ export function useCreateBoothFixture() {
 
   return { created, create, errors };
 }
-

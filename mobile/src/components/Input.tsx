@@ -28,7 +28,7 @@ export const Input = forwardRef<NativeTextInput, InputProps>(function Input(
       <TextInput
         ref={ref}
         accessibilityLabel={label}
-        accessibilityState={{ invalid: Boolean(error) }}
+        aria-invalid={Boolean(error)}
         placeholderTextColor={colors.textTertiary}
         selectionColor={colors.accent}
         style={[styles.input, error && styles.inputError, style]}
@@ -73,4 +73,3 @@ const styles = StyleSheet.create({
     color: colors.error,
   },
 });
-

@@ -12,7 +12,7 @@ export function BrandMark({ compact = false }: BrandMarkProps) {
     <View style={[styles.container, compact && styles.compactContainer]}>
       <Image
         accessibilityLabel="RemoteBooth camera bubble mark"
-        contentFit="cover"
+        contentFit="contain"
         source={require('../../assets/remote-booth/app-icon.png')}
         style={[styles.image, compact && styles.compactImage]}
       />
@@ -31,14 +31,14 @@ const styles = StyleSheet.create({
   },
   image: {
     backgroundColor: colors.surface,
-    borderRadius: radii.card,
-    height: 74,
-    width: 74,
+    borderRadius: radii.control,
+    height: 58,
+    width: 58,
   },
   compactImage: {
     borderRadius: radii.small,
-    height: 42,
-    width: 42,
+    height: 38,
+    width: 38,
   },
   wordmark: {
     ...typography.display,

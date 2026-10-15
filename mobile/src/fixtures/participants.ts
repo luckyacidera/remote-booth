@@ -7,6 +7,7 @@ export const participantFixtures: Participant[] = [
     isHost: true,
     status: 'ready',
     avatarTone: 'violet',
+    portraitIndex: 0,
   },
   {
     id: 'participant-ana',
@@ -14,13 +15,22 @@ export const participantFixtures: Participant[] = [
     isHost: false,
     status: 'ready',
     avatarTone: 'coral',
+    portraitIndex: 2,
   },
   {
     id: 'participant-james',
     displayName: 'James',
     isHost: false,
-    status: 'waiting',
+    status: 'ready',
     avatarTone: 'teal',
+    portraitIndex: 3,
+  },
+  {
+    id: 'participant-mark',
+    displayName: 'Mark',
+    isHost: false,
+    status: 'waiting',
+    avatarTone: 'gold',
+    portraitIndex: 1,
   },
 ];
-

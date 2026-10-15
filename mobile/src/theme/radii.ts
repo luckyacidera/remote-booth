@@ -1,10 +1,9 @@
 export const radii = {
-  small: 10,
-  input: 12,
+  small: 8,
+  input: 11,
   control: 14,
-  card: 18,
-  media: 20,
-  sheet: 28,
+  card: 15,
+  media: 17,
+  sheet: 24,
   round: 999,
 } as const;
-

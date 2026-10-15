@@ -1,8 +1,8 @@
-import { ArrowLeft } from 'phosphor-react-native';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import type { ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors, spacing, typography } from '@/theme';
+import { colors, layout, typography } from '@/theme';
 
 import { IconButton } from './IconButton';
 
@@ -22,7 +22,7 @@ export function ScreenHeader({ title, onBack, right, dark = false }: ScreenHeade
         {onBack ? (
           <IconButton
             accessibilityLabel="Go back"
-            icon={<ArrowLeft color={iconColor} size={22} weight="bold" />}
+            icon={<MaterialCommunityIcons color={iconColor} name="arrow-left" size={22} />}
             onPress={onBack}
             variant={dark ? 'dark' : 'ghost'}
           />
@@ -40,12 +40,11 @@ const styles = StyleSheet.create({
   container: {
     alignItems: 'center',
     flexDirection: 'row',
-    minHeight: 56,
-    paddingVertical: spacing[1],
+    minHeight: layout.compactHeaderHeight,
   },
   side: {
     alignItems: 'flex-start',
-    minWidth: 52,
+    minWidth: 48,
   },
   right: {
     alignItems: 'flex-end',
@@ -60,4 +59,3 @@ const styles = StyleSheet.create({
     color: colors.cameraText,
   },
 });
-
