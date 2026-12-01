@@ -52,3 +52,8 @@ artifacts/
 output/playwright/
 qa-*.png
 *.log
+
+# Local project guidance and references
+/docs/
+/references/
+AGENTS.md
